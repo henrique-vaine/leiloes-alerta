@@ -12,7 +12,7 @@ import html
 import re
 from datetime import datetime, timedelta, timezone
 
-from ..util import baixar, imovel, parece_imovel, sem_acento, valor
+from ..util import TIPOS, baixar, imovel, parece_imovel, sem_acento, valor
 
 NOME = "Diário da Justiça (DJEN)"
 SITE = "https://comunica.pje.jus.br/"
@@ -146,6 +146,13 @@ def descricao_bem(texto_original, texto_sa, pos):
     return texto_original[inicio: inicio + 700]
 
 
+def tipo_pela_descricao(texto):
+    """O tipo é o que aparece primeiro ("gleba ... com duas casas" = Rural)."""
+    t = sem_acento(texto)
+    achados = [(m.start(), nome) for nome, padrao in TIPOS if (m := re.search(padrao, t))]
+    return min(achados)[1] if achados else "Outro"
+
+
 def tribunal_de_fora(sigla, uf):
     return bool(sigla) and sigla.upper() not in TRIBUNAIS_LOCAIS.get(uf, set())
 
@@ -181,7 +188,7 @@ def converter(item, cidades):
     return imovel(
         id=id_, fonte=NOME,
         leiloeiro=site or "ver edital",
-        titulo=titulo, cidade=cidade, uf=uf,
+        titulo=titulo, cidade=cidade, uf=uf, tipo=tipo_pela_descricao(descricao),
         preco=lance1 or aval, avaliacao=aval, preco_2=lance2,
         data_leilao=d1, data_leilao_2=d2,
         modalidade=f"Leilão judicial · {sigla} · {orgao} · processo {processo}".strip(),

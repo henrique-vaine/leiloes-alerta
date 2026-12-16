@@ -21,7 +21,8 @@
     ["Comercial", /COMERCIAL|LOJA|SALA|GALPAO|PREDIO|EDIFICACAO|BARRACAO|ARMAZEM|INDUSTRIAL/], ["Terreno", /TERRENO|\bLOTE\b|AREA DE TERRA/]];
 
   const pareceImovel = t => !(NAO_IMOVEL.test(t) && !/MATRICULA/.test(t)) && IMOVEL.test(t);
-  const tipo = t => (TIPOS.find(([, r]) => r.test(t)) || ["Outro"])[0];
+  // o tipo é o que aparece PRIMEIRO na descrição ("gleba ... com duas casas" = Rural)
+  const tipo = t => { let melhor = ["Outro", Infinity]; for (const [nome, r] of TIPOS) { const m = r.exec(t); if (m && m.index < melhor[1]) melhor = [nome, m.index]; } return melhor[0]; };
   const valor = s => s ? parseFloat(s.replace(/\./g, "").replace(",", ".")) : null;
 
   function limpa(html) {

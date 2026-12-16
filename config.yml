@@ -27,6 +27,10 @@ fontes:
   brasil_cassiano: true
   frazao: true
   mega_leiloes: true
+  # Diário da Justiça: o DJEN não aceita acessos dos computadores do GitHub, então essa busca
+  # é feita pelo PAINEL, no seu navegador, quando você o abre. Deixe false aqui.
+  # (Use true só se rodar o robô num computador no Brasil.)
+  djen: false
 
 # E-mail diário
 email:

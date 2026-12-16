@@ -3,7 +3,7 @@ import re
 
 from bs4 import BeautifulSoup
 
-from ..util import baixar, imovel, valor, data_br, slug
+from ..util import baixar, imovel, valor, data_br, slug, cidade_no_texto
 
 NOME = "Mega Leilões"
 BASE = "https://www.megaleiloes.com.br"
@@ -25,6 +25,8 @@ def buscar(cidades):
                 if not a:
                     continue
                 link = a["href"].split("?")[0]
+                if not cidade_no_texto(f"{a.get_text(' ')} {_txt(card, '.card-locality')}", [(cidade, uf)]):
+                    continue
                 foto = card.select_one(".card-image")
                 inst = card.select(".card-instance-info .instance")
                 d1 = _txt(card, ".card-first-instance-date")

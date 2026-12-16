@@ -4,7 +4,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from ..util import baixar, imovel, valor, data_br
+from ..util import baixar, imovel, valor, data_br, cidade_no_texto
 
 NOME = "Frazão Leilões"
 BASE = "https://www.frazaoleiloes.com.br"
@@ -23,6 +23,9 @@ def buscar(cidades):
             t = re.sub(r"\s+", " ", card.get_text(" ")).strip()
             m = re.search(r"Lote n[ºo°]\s*\S+\s+(?:\d+\s+){0,2}(.*?)\s+Leil[ãa]o:\s*([\d/]+(?:\s*às\s*[\dh:]+)?)", t)
             titulo = m.group(1) if m else (a.get("data-tipo") or "Imóvel")
+            # quando a cidade não tem imóveis, o site devolve o estado inteiro: conferir a cidade no título
+            if not cidade_no_texto(titulo, [(cidade, uf)]):
+                continue
             corte = re.search(re.escape(cidade) + r"\W+" + uf + r"\b", titulo)
             if corte:
                 titulo = titulo[:corte.end()]

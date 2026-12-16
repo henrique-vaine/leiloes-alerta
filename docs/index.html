@@ -52,6 +52,8 @@
   .fontes { margin-top:24px; font-size:12px; color:var(--suave); }
   .fontes span { display:inline-block; margin:2px 10px 2px 0; }
   .ok { color:var(--verde); } .erro { color:#a50e0e; }
+  #djen { background:#fef7e0; border:1px solid #f3dc8c; border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:14px; display:none; }
+  #djen button { background:#fff; border:1px solid #e0c66b; border-radius:8px; padding:5px 10px; cursor:pointer; margin-left:6px; }
 </style>
 </head>
 <body>
@@ -85,12 +87,14 @@
     <label class="check"><input type="checkbox" id="f-favs"> Só meus favoritos ⭐</label>
   </div>
 
+  <div id="djen"></div>
   <div id="manual" style="display:none;background:#fff4e5;border:1px solid #f6d7a7;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px"></div>
   <div class="barra"><span id="contagem"></span><button class="limpar" id="limpar">Limpar filtros</button></div>
   <div class="grade" id="grade"></div>
   <div class="fontes" id="fontes"></div>
 </div>
 
+<script src="djen.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const brl = v => v == null ? "—" : v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
@@ -156,20 +160,53 @@ document.addEventListener("click", e => {
 document.querySelectorAll(".filtros input, .filtros select").forEach(el => el.addEventListener("input", render));
 $("limpar").onclick = () => { document.querySelectorAll(".filtros input").forEach(i => i.type === "checkbox" ? i.checked = false : i.value = ""); document.querySelectorAll(".filtros select").forEach(s => s.selectedIndex = 0); render(); };
 
-fetch("dados.json?" + Date.now()).then(r => r.json()).then(d => {
-  DADOS = d; const im = d.imoveis;
-  const h = new Date(d.hoje + "T12:00:00"); h.setDate(h.getDate() - 2); limiteNovo = h.toISOString().slice(0,10);
-  $("sub").textContent = `Atualizado em ${d.atualizado_em} · Cidades: ${d.cidades.join(", ")}`;
+function resumo() {
+  const im = DADOS.imoveis;
   $("r-total").textContent = im.length;
   $("r-novos").textContent = im.filter(i => i.primeira_vez >= limiteNovo).length;
   $("r-fin").textContent = im.filter(i => i.financiamento === "Sim").length;
   $("r-desc").textContent = Math.round(Math.max(0, ...im.map(i => i.desconto || 0))) + "%";
-  opcoes($("f-cidade"), im.map(i => `${i.cidade}-${i.uf}`)); opcoes($("f-tipo"), im.map(i => i.tipo)); opcoes($("f-fonte"), im.map(i => i.fonte));
+  ["f-cidade", "f-tipo", "f-fonte"].forEach(id => { const v = $(id).value; $(id).length = 1; opcoes($(id), im.map(i => id === "f-cidade" ? `${i.cidade}-${i.uf}` : id === "f-tipo" ? i.tipo : i.fonte)); $(id).value = v; });
+}
+
+// Editais do Diário da Justiça: a busca roda no seu navegador (veja djen.js)
+let BASE = [];
+function juntarDJEN(itens) {
+  DADOS.imoveis = BASE.concat(itens.sort((a, b) => (b.fora_do_estado ? 1 : 0) - (a.fora_do_estado ? 1 : 0)));
+  resumo(); render();
+}
+async function rodarDJEN(dias) {
+  const box = $("djen"); box.style.display = "block";
+  const cidades = DADOS.cidades.map(c => { const i = c.lastIndexOf("-"); return [c.slice(0, i), c.slice(i + 1)]; });
+  box.innerHTML = "🔎 Procurando editais de leilão no <b>Diário da Justiça</b> de todo o Brasil…";
+  try {
+    const r = await buscarDJEN(cidades, dias, (f, t, l) => { box.innerHTML = `🔎 Procurando editais no <b>Diário da Justiça</b> de todo o Brasil… ${Math.round(100 * f / t)}% (${l} publicações lidas)`; });
+    juntarDJEN(r.itens);
+    const fora = r.itens.filter(i => i.fora_do_estado).length;
+    box.innerHTML = `⭐ <b>Diário da Justiça:</b> ${r.itens.length} edita${r.itens.length === 1 ? "l" : "is"} de leilão nas suas cidades` +
+      (fora ? `, <b>${fora} de processos de outros estados</b>` : "") + `. Eles aparecem na lista abaixo (filtre por "Site do leiloeiro").` +
+      (r.erros ? ` <span class="erro">(${r.erros} consultas falharam; tente de novo mais tarde)</span>` : "") +
+      ` <button id="djen-30">Buscar últimos 30 dias</button>`;
+    $("djen-30").onclick = () => rodarDJEN(30);
+  } catch (e) {
+    box.innerHTML = `⚠️ Não consegui consultar o Diário da Justiça agora. <a href="https://comunica.pje.jus.br/" target="_blank" rel="noopener">Abrir o site</a> <button id="djen-de-novo">Tentar de novo</button>`;
+    $("djen-de-novo").onclick = () => rodarDJEN();
+  }
+}
+
+fetch("dados.json?" + Date.now()).then(r => r.json()).then(d => {
+  DADOS = d; BASE = d.imoveis.filter(i => !String(i.id).startsWith("djen-"));
+  const h = new Date(d.hoje + "T12:00:00"); h.setDate(h.getDate() - 2); limiteNovo = h.toISOString().slice(0,10);
+  $("sub").textContent = `Atualizado em ${d.atualizado_em} · Cidades: ${d.cidades.join(", ")}`;
+  const guardado = JSON.parse(localStorage.getItem("djen") || "null");
+  if (guardado) DADOS.imoveis = BASE.concat(Object.values(guardado.itens)); else DADOS.imoveis = BASE.slice();
+  resumo();
   const salvo = JSON.parse(localStorage.getItem("filtros") || "{}"); Object.entries(salvo).forEach(([k,v]) => { if ($(k)) $(k).value = v; });
   $("fontes").innerHTML = "<b>Sites verificados na última busca:</b><br>" + d.fontes.map(f => `<span class="${f.ok ? "ok" : "erro"}">${f.ok ? "✔" : "✖"} <a class="${f.ok ? "ok" : "erro"}" href="${esc(f.site || "#")}" target="_blank" rel="noopener">${esc(f.fonte)}</a>${f.ok ? ` (${f.qtd})` : " – confira manualmente"}</span>`).join("");
   const falhas = d.fontes.filter(f => !f.ok);
   if (falhas.length) { $("manual").style.display = "block"; $("manual").innerHTML = "⚠️ <b>Confira manualmente:</b> estes sites não deixam o robô entrar. Clique para abrir: " + falhas.map(f => `<a href="${esc(f.site || "#")}" target="_blank" rel="noopener">${esc(f.fonte)}</a>`).join(" · "); }
   render();
+  if (window.buscarDJEN) rodarDJEN();
 }).catch(() => { $("sub").textContent = "Ainda não há dados. O robô roda uma vez por dia (ou rode manualmente no GitHub)."; });
 </script>
 </body>

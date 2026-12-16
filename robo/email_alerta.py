@@ -53,6 +53,9 @@ def montar(novos, ativos, status, cfg, agora):
         nomes = ", ".join(f'<a href="{html.escape(s.get("site") or "#")}">{html.escape(s["fonte"])}</a>' for s in falhas)
         aviso = f'<p style="background:#fff4e5;padding:10px;border-radius:8px">⚠️ Estes sites não deixam o robô entrar, então confira manualmente: <b>{nomes}</b>. Os outros sites foram verificados normalmente.</p>'
     botao = f'<p><a href="{html.escape(link_painel)}" style="background:#0b57d0;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir o painel completo</a></p>' if link_painel else ""
+    if link_painel and not (cfg.get("fontes") or {}).get("djen"):
+        botao += ('<p style="font-size:13px;color:#555">⭐ Ao abrir, o painel também procura editais de leilão no '
+                  "<b>Diário da Justiça de todo o Brasil</b>, inclusive de processos de outros estados.</p>")
     if novos:
         intro = f"<p>Encontrei <b>{len(novos)} imóve{'is' if len(novos) > 1 else 'l'} novo{'s' if len(novos) > 1 else ''}</b> em leilão hoje. No total, há {len(ativos)} imóveis ativos no painel.</p>"
     else:

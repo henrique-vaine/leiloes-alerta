@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 10 * * *"     # todo dia às 07:00 (horário de Brasília)
   workflow_dispatch:          # permite rodar na hora, pelo botão "Run workflow"
+    inputs:
+      email_teste:
+        description: "Mandar e-mail de teste (mesmo sem imóvel novo)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,6 +37,7 @@ jobs:
           EMAIL_REMETENTE: ${{ secrets.EMAIL_REMETENTE }}
           EMAIL_SENHA_APP: ${{ secrets.EMAIL_SENHA_APP }}
           EMAIL_DESTINO: ${{ secrets.EMAIL_DESTINO }}
+          EMAIL_TESTE: ${{ inputs.email_teste }}
         run: python -m robo.principal
 
       - name: Salvar resultados (painel e histórico)

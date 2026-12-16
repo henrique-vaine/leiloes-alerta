@@ -73,6 +73,9 @@ Dados copiados dos sites oficiais dos leiloeiros. Confira sempre o edital antes 
 def enviar(novos, ativos, status, cfg, agora):
     enviar_sempre = (cfg.get("email") or {}).get("enviar_mesmo_sem_novidades")
     falhou_tudo = status and not any(s["ok"] for s in status)
+    teste = os.environ.get("EMAIL_TESTE") == "true"
+    if teste and not novos:
+        novos = ativos  # no teste, mostra o que está no painel
     if not novos and not enviar_sempre and not falhou_tudo:
         print("Sem novidades: e-mail não enviado.")
         return
@@ -80,6 +83,9 @@ def enviar(novos, ativos, status, cfg, agora):
     senha = os.environ.get("EMAIL_SENHA_APP")
     destino = os.environ.get("EMAIL_DESTINO") or remetente
     assunto, corpo = montar(novos, ativos, status, cfg, agora)
+    if teste:
+        assunto = "[TESTE] " + assunto
+        corpo = corpo.replace("<h2", '<p style="background:#e8f0fe;padding:10px;border-radius:8px">Este é um e-mail de teste: a lista abaixo é tudo o que está no painel agora, não só as novidades.</p><h2', 1)
     if not remetente or not senha:
         print("E-mail não configurado (faltam EMAIL_REMETENTE / EMAIL_SENHA_APP). Prévia salva em previa_email.html")
         open("previa_email.html", "w", encoding="utf-8").write(corpo)

@@ -32,4 +32,4 @@ fontes:
 email:
   enviar_mesmo_sem_novidades: false   # true = manda e-mail todo dia, mesmo sem imóvel novo
   # Endereço do painel (preencha depois de publicar, ex.: https://seu-usuario.github.io/leiloes-alerta/)
-  link_painel: ""
+  link_painel: "https://henrique-vaine.github.io/leiloes-alerta/"

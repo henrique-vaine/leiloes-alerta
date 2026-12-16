@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de Leilões de Imóveis</title>
+<style>
+  :root { --azul:#0b57d0; --fundo:#f4f6fa; --texto:#1f2328; --suave:#5f6b7a; --borda:#e3e7ee; --verde:#137333; --verdeclaro:#e6f4ea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--fundo); color:var(--texto); }
+  header { background:#fff; border-bottom:1px solid var(--borda); padding:16px 20px; position:sticky; top:0; z-index:5; }
+  header h1 { margin:0; font-size:20px; }
+  header .sub { color:var(--suave); font-size:13px; margin-top:2px; }
+  .wrap { max-width:1280px; margin:auto; padding:16px; }
+  .resumo { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .resumo div { background:#fff; border:1px solid var(--borda); border-radius:12px; padding:10px 16px; min-width:140px; }
+  .resumo b { font-size:22px; display:block; }
+  .resumo span { color:var(--suave); font-size:12px; }
+  .filtros { background:#fff; border:1px solid var(--borda); border-radius:12px; padding:14px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px 14px; margin-bottom:14px; }
+  .filtros label { font-size:12px; color:var(--suave); display:flex; flex-direction:column; gap:4px; }
+  .filtros input, .filtros select { font-size:14px; padding:8px; border:1px solid var(--borda); border-radius:8px; background:#fff; color:var(--texto); }
+  .filtros .check { flex-direction:row; align-items:center; gap:8px; font-size:14px; color:var(--texto); }
+  .barra { display:flex; justify-content:space-between; align-items:center; margin:6px 2px 12px; color:var(--suave); font-size:14px; flex-wrap:wrap; gap:8px; }
+  button.limpar { background:none; border:1px solid var(--borda); border-radius:8px; padding:6px 12px; cursor:pointer; color:var(--azul); }
+  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--borda); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .foto { height:170px; background:#dde3ec center/cover no-repeat; position:relative; }
+  .foto .semfoto { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:42px; opacity:.5; }
+  .selos { position:absolute; top:8px; left:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  .selo { font-size:11px; font-weight:700; padding:3px 8px; border-radius:20px; background:#fff; }
+  .selo.novo { background:#ffd84d; }
+  .selo.baixou { background:#d2e3fc; color:var(--azul); }
+  .fav { position:absolute; top:6px; right:8px; font-size:22px; background:rgba(255,255,255,.85); border:none; border-radius:50%; width:36px; height:36px; cursor:pointer; }
+  .corpo { padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .meta { font-size:12px; color:var(--suave); }
+  .titulo { font-weight:650; font-size:15px; line-height:1.3; }
+  .preco { font-size:22px; font-weight:800; color:var(--azul); }
+  .aval { font-size:13px; color:var(--suave); }
+  .tags { display:flex; gap:6px; flex-wrap:wrap; }
+  .tag { font-size:12px; padding:3px 8px; border-radius:20px; background:#eef1f6; }
+  .tag.desc { background:var(--verdeclaro); color:var(--verde); font-weight:700; }
+  .tag.fin { background:#e8f0fe; color:var(--azul); }
+  .tag.nao { background:#fce8e6; color:#a50e0e; }
+  .datas { font-size:13px; }
+  .acoes { margin-top:auto; display:flex; gap:8px; padding-top:8px; }
+  .acoes a { flex:1; text-align:center; text-decoration:none; padding:9px; border-radius:9px; font-size:13px; font-weight:600; }
+  .acoes .prim { background:var(--azul); color:#fff; }
+  .acoes .sec { border:1px solid var(--borda); color:var(--azul); }
+  details { font-size:13px; color:var(--suave); }
+  .vazio { text-align:center; padding:50px 10px; color:var(--suave); }
+  .fontes { margin-top:24px; font-size:12px; color:var(--suave); }
+  .fontes span { display:inline-block; margin:2px 10px 2px 0; }
+  .ok { color:var(--verde); } .erro { color:#a50e0e; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏠 Painel de Leilões de Imóveis</h1>
+  <div class="sub" id="sub">Carregando…</div>
+</header>
+<div class="wrap">
+  <div class="resumo">
+    <div><b id="r-total">–</b><span>imóveis ativos</span></div>
+    <div><b id="r-novos">–</b><span>novos (últimos 3 dias)</span></div>
+    <div><b id="r-fin">–</b><span>aceitam financiamento</span></div>
+    <div><b id="r-desc">–</b><span>maior desconto</span></div>
+  </div>
+
+  <div class="filtros">
+    <label>Buscar palavra<input id="f-busca" placeholder="ex.: piscina, Santa Mônica"></label>
+    <label>Cidade<select id="f-cidade"><option value="">Todas</option></select></label>
+    <label>Tipo<select id="f-tipo"><option value="">Todos</option></select></label>
+    <label>Site do leiloeiro<select id="f-fonte"><option value="">Todos</option></select></label>
+    <label>Preço até (R$)<input id="f-preco" type="number" min="0" step="10000" placeholder="sem limite"></label>
+    <label>Desconto mínimo (%)<input id="f-desc" type="number" min="0" max="100" step="5" placeholder="0"></label>
+    <label>Ordenar por<select id="f-ordem">
+      <option value="novos">Mais recentes primeiro</option>
+      <option value="data">Data do leilão (mais próxima)</option>
+      <option value="preco">Menor preço</option>
+      <option value="desconto">Maior desconto</option>
+    </select></label>
+    <label class="check"><input type="checkbox" id="f-fin"> Só com financiamento</label>
+    <label class="check"><input type="checkbox" id="f-novos"> Só novos (3 dias)</label>
+    <label class="check"><input type="checkbox" id="f-favs"> Só meus favoritos ⭐</label>
+  </div>
+
+  <div class="barra"><span id="contagem"></span><button class="limpar" id="limpar">Limpar filtros</button></div>
+  <div class="grade" id="grade"></div>
+  <div class="fontes" id="fontes"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const brl = v => v == null ? "—" : v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const dataBR = iso => { if (!iso) return null; const [d,h] = iso.split("T"); const [y,m,dd] = d.split("-"); return `${dd}/${m}/${y}` + (h && h !== "00:00" ? ` às ${h}` : ""); };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const semAcento = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const favs = new Set(JSON.parse(localStorage.getItem("favoritos") || "[]"));
+let DADOS = { imoveis: [] }, limiteNovo = "";
+
+function opcoes(sel, valores) { [...new Set(valores.filter(Boolean))].sort().forEach(v => sel.insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`)); }
+
+function cartao(it) {
+  const novo = it.primeira_vez >= limiteNovo;
+  const fin = it.financiamento === "Sim" ? '<span class="tag fin">✅ Aceita financiamento</span>'
+            : it.financiamento === "Não" ? '<span class="tag nao">Sem financiamento</span>'
+            : it.financiamento === "Parcelamento" ? '<span class="tag fin">💳 Parcelamento</span>' : "";
+  const edital = it.edital && it.edital !== it.link ? `<a class="sec" href="${esc(it.edital)}" target="_blank" rel="noopener">Edital</a>` : "";
+  const d1 = dataBR(it.data_leilao), d2 = dataBR(it.data_leilao_2);
+  return `<div class="card">
+    <div class="foto" style="${it.foto ? `background-image:url('${esc(it.foto)}')` : ""}">
+      ${it.foto ? "" : '<div class="semfoto">🏠</div>'}
+      <div class="selos">${novo ? '<span class="selo novo">NOVO</span>' : ""}${it.preco_anterior ? '<span class="selo baixou">PREÇO BAIXOU</span>' : ""}</div>
+      <button class="fav" data-id="${esc(it.id)}" title="Favoritar">${favs.has(it.id) ? "⭐" : "☆"}</button>
+    </div>
+    <div class="corpo">
+      <div class="meta">${esc(it.cidade)}-${esc(it.uf)} · ${esc(it.tipo)} · ${esc(it.fonte)}</div>
+      <div class="titulo">${esc(it.titulo)}</div>
+      <div class="preco">${brl(it.preco)}</div>
+      ${it.avaliacao ? `<div class="aval">Avaliação: ${brl(it.avaliacao)}</div>` : ""}
+      ${it.preco_anterior ? `<div class="aval">Antes: <s>${brl(it.preco_anterior)}</s></div>` : ""}
+      <div class="tags">${it.desconto ? `<span class="tag desc">${Math.round(it.desconto)}% de desconto</span>` : ""}${fin}${it.situacao ? `<span class="tag">${esc(it.situacao)}</span>` : ""}</div>
+      ${d1 || d2 ? `<div class="datas">📅 ${d1 ? `Leilão: <b>${d1}</b>` : ""}${d2 ? `<br>📅 2ª data: <b>${d2}</b>${it.preco_2 ? ` por ${brl(it.preco_2)}` : ""}` : ""}</div>` : ""}
+      ${it.pagamento ? `<div class="datas">💳 ${esc(it.pagamento)}</div>` : ""}
+      ${it.descricao ? `<details><summary>Descrição</summary>${esc(it.descricao)}${it.endereco ? `<br><br><b>Endereço:</b> ${esc(it.endereco)}` : ""}<br><br><b>Leiloeiro:</b> ${esc(it.leiloeiro)}${it.modalidade ? `<br><b>Modalidade:</b> ${esc(it.modalidade)}` : ""}</details>` : ""}
+      <div class="acoes"><a class="prim" href="${esc(it.link)}" target="_blank" rel="noopener">Ver no leiloeiro</a>${edital}</div>
+    </div></div>`;
+}
+
+function render() {
+  const busca = semAcento($("f-busca").value), cidade = $("f-cidade").value, tipo = $("f-tipo").value, fonte = $("f-fonte").value;
+  const pmax = parseFloat($("f-preco").value) || 0, dmin = parseFloat($("f-desc").value) || 0;
+  let l = DADOS.imoveis.filter(it =>
+    (!busca || semAcento(`${it.titulo} ${it.descricao} ${it.endereco}`).includes(busca)) &&
+    (!cidade || `${it.cidade}-${it.uf}` === cidade) && (!tipo || it.tipo === tipo) && (!fonte || it.fonte === fonte) &&
+    (!pmax || (it.preco ?? 0) <= pmax) && (!dmin || (it.desconto ?? 0) >= dmin) &&
+    (!$("f-fin").checked || it.financiamento === "Sim") && (!$("f-novos").checked || it.primeira_vez >= limiteNovo) &&
+    (!$("f-favs").checked || favs.has(it.id)));
+  const o = $("f-ordem").value;
+  const cmp = { novos: (a,b) => (b.primeira_vez||"").localeCompare(a.primeira_vez||""),
+    data: (a,b) => (a.data_leilao||"9999").localeCompare(b.data_leilao||"9999"),
+    preco: (a,b) => (a.preco ?? 1e15) - (b.preco ?? 1e15), desconto: (a,b) => (b.desconto ?? -1) - (a.desconto ?? -1) }[o];
+  l.sort(cmp);
+  $("contagem").textContent = `${l.length} imóve${l.length === 1 ? "l" : "is"} encontrado${l.length === 1 ? "" : "s"}`;
+  $("grade").innerHTML = l.length ? l.map(cartao).join("") : '<div class="vazio">Nenhum imóvel com esses filtros. Tente limpar os filtros.</div>';
+  localStorage.setItem("filtros", JSON.stringify(Object.fromEntries(["f-busca","f-cidade","f-tipo","f-fonte","f-preco","f-desc","f-ordem"].map(i => [i, $(i).value]))));
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".fav"); if (!b) return;
+  const id = b.dataset.id; favs.has(id) ? favs.delete(id) : favs.add(id);
+  localStorage.setItem("favoritos", JSON.stringify([...favs])); render();
+});
+document.querySelectorAll(".filtros input, .filtros select").forEach(el => el.addEventListener("input", render));
+$("limpar").onclick = () => { document.querySelectorAll(".filtros input").forEach(i => i.type === "checkbox" ? i.checked = false : i.value = ""); document.querySelectorAll(".filtros select").forEach(s => s.selectedIndex = 0); render(); };
+
+fetch("dados.json?" + Date.now()).then(r => r.json()).then(d => {
+  DADOS = d; const im = d.imoveis;
+  const h = new Date(d.hoje + "T12:00:00"); h.setDate(h.getDate() - 2); limiteNovo = h.toISOString().slice(0,10);
+  $("sub").textContent = `Atualizado em ${d.atualizado_em} · Cidades: ${d.cidades.join(", ")}`;
+  $("r-total").textContent = im.length;
+  $("r-novos").textContent = im.filter(i => i.primeira_vez >= limiteNovo).length;
+  $("r-fin").textContent = im.filter(i => i.financiamento === "Sim").length;
+  $("r-desc").textContent = Math.round(Math.max(0, ...im.map(i => i.desconto || 0))) + "%";
+  opcoes($("f-cidade"), im.map(i => `${i.cidade}-${i.uf}`)); opcoes($("f-tipo"), im.map(i => i.tipo)); opcoes($("f-fonte"), im.map(i => i.fonte));
+  const salvo = JSON.parse(localStorage.getItem("filtros") || "{}"); Object.entries(salvo).forEach(([k,v]) => { if ($(k)) $(k).value = v; });
+  $("fontes").innerHTML = "<b>Sites verificados na última busca:</b><br>" + d.fontes.map(f => `<span class="${f.ok ? "ok" : "erro"}">${f.ok ? "✔" : "✖"} ${esc(f.fonte)}${f.ok ? ` (${f.qtd})` : " – não foi possível ler hoje"}</span>`).join("");
+  render();
+}).catch(() => { $("sub").textContent = "Ainda não há dados. O robô roda uma vez por dia (ou rode manualmente no GitHub)."; });
+</script>
+</body>
+</html>

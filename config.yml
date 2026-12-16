@@ -1,0 +1,35 @@
+# ============================================================
+#  CONFIGURAÇÃO DO ALERTA DE LEILÕES
+#  Você pode editar este arquivo direto no site do GitHub
+#  (clique no lápis ✏️). Linhas que começam com # são comentários.
+# ============================================================
+
+# Cidades que o robô procura. Escreva "Cidade-UF".
+cidades:
+  - Araguari-MG
+  - Uberlândia-MG
+  - Catalão-GO
+
+# Filtros (deixe em branco ou 0 para não filtrar)
+filtros:
+  preco_maximo: 0              # ex.: 400000  (só imóveis até R$ 400 mil)
+  desconto_minimo: 0           # ex.: 30      (só imóveis com 30% ou mais de desconto)
+  somente_com_financiamento: false   # true = só imóveis que aceitam financiamento
+  # Tipos aceitos: Casa, Apartamento, Terreno, Comercial, Rural, Outro
+  tipos: []                    # ex.: [Casa, Apartamento]   (vazio = todos)
+  palavras_excluir: []         # ex.: [fração, "parte ideal"]  (ignora anúncios com estas palavras)
+
+# Fontes ligadas (true) ou desligadas (false)
+fontes:
+  caixa: true
+  leiloes_judiciais: true
+  leiloes_uberlandia: true
+  brasil_cassiano: true
+  frazao: true
+  mega_leiloes: true
+
+# E-mail diário
+email:
+  enviar_mesmo_sem_novidades: false   # true = manda e-mail todo dia, mesmo sem imóvel novo
+  # Endereço do painel (preencha depois de publicar, ex.: https://seu-usuario.github.io/leiloes-alerta/)
+  link_painel: ""

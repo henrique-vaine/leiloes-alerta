@@ -159,7 +159,7 @@
   "descricao": "16,6666% do imóvel situado na cidade de Uberlândia/MG, na Rua Professor Euler Lannes Bernardes, no 600, constituído pelo apto 101, localizado no 1o pavimento do Edifício Cristiane, com área privativa de 50,08 m2, área de garagem de 10,125 m2, área comum de 11,5177 m2, área total de 71,72 m2. Registrado no Cartório do 1o Ofício de Registro de Imóveis de Uberlândia/MG, sob matrícula 139.951.",
   "primeira_vez": "2026-12-15",
   "ultima_vez": "2026-12-16",
-  "ativo": true
+  "ativo": false
  },
  "cas-silva-siqueira-reu-carla-adriana-de-lima-paiva-me-e-outros-1": {
   "id": "cas-silva-siqueira-reu-carla-adriana-de-lima-paiva-me-e-outros-1",
@@ -186,7 +186,7 @@
   "descricao": "16,6666% do imóvel situado na cidade de Uberlândia/MG, na Rua Professor Euler Lannes Bernardes, no 600, constituído pelo apto 101, localizado no 1o pavimento do Edifício Cristiane, com área privativa de 50,08 m2, área de garagem de 10,125 m2, área comum de 11,5177 m2, área total de 71,72 m2. Registrado no Cartório do 1o Ofício de Registro de Imóveis de Uberlândia/MG, sob matrícula 139.951.",
   "primeira_vez": "2026-12-15",
   "ultima_vez": "2026-12-16",
-  "ativo": true
+  "ativo": false
  },
  "cas-apartamento-localizado-no-municipio-de-uberlandia-mg-1": {
   "id": "cas-apartamento-localizado-no-municipio-de-uberlandia-mg-1",
@@ -205,11 +205,11 @@
   "data_leilao": "2026-12-15T00:00",
   "data_leilao_2": null,
   "preco_2": null,
-  "modalidade": "LEILÃO - (SOMENTE ON-LINE) 15/12/2026 - Terça-feira - 20:00 (34) 3229 - 6161 -  (34) 9- 9988 - 1611 PELO VALOR DE AVALIAÇÃO Com início a partir das 20:00 horas e término a partir das 20:30 horas. IMÓVEIS NÃO DE USO DA COOPERATIVA. Em Andamento",
-  "situacao": null,
+  "modalidade": "LEILÃO - (SOMENTE ON-LINE) 15/12/2026 - Terça-feira - 20:00 (34) 3229 - 6161 -  (34) 9- 9988 - 1611 PELO VALOR DE AVALIAÇÃO Com início a partir das 20:00 horas e término a partir das 20:30 horas. IMÓVEIS NÃO DE USO DA COOPERATIVA. Encerrado",
+  "situacao": "Encerrado",
   "link": "https://leiloesbrasilcassiano.com.br/leiloes/lote/apartamento-localizado-no-municipio-de-uberlandia-mg-1/",
   "edital": "https://leiloesbrasilcassiano.com.br/media/arquivos/lote/2318/1.pdf",
-  "foto": "https://leiloesbrasilcassiano.com.br/media/inconestatus/2/and_1.png",
+  "foto": "https://leiloesbrasilcassiano.com.br/media/inconestatus/1/bg_black.png",
   "descricao": "APARTAMENTO, No 104, LOCALIZADO NO PRÍMEIRO PAVIMENTO DO BLOCO A, COMPOSTO POR GARAGEM PARA 1 CARRO, SALA, DOIS QUARTOS, BANHEIRO, UMA LAVANDERIA, COZINHA, PERFAZENDO 53,87M2 DE ÁREA PRIVATIVA. MELHOR DESCRITO NA MATRÍCULA No 128.301. LOCALIZAÇÃO: SITUADO NA CIDADE DE UBERLANDIA-MG, RUA GOMERCINDO CARLOS AFONSO, No 591, BAIRRO JARDIM BRASILIA, CONDOMINIO RESIDENCIAL ITAMARARY OBSERVAÇÃO: ALUGADO.",
   "primeira_vez": "2026-12-15",
   "ultima_vez": "2026-12-16",
@@ -232,11 +232,11 @@
   "data_leilao": "2026-12-15T00:00",
   "data_leilao_2": null,
   "preco_2": null,
-  "modalidade": "LEILÃO - (SOMENTE ON-LINE) 15/12/2026 - Terça-feira - 20:00 (34) 3229 - 6161 -  (34) 9- 9988 - 1611 PELO VALOR DE AVALIAÇÃO Com início a partir das 20:00 horas e término a partir das 20:30 horas. IMÓVEIS NÃO DE USO DA COOPERATIVA. Em Andamento",
-  "situacao": null,
+  "modalidade": "LEILÃO - (SOMENTE ON-LINE) 15/12/2026 - Terça-feira - 20:00 (34) 3229 - 6161 -  (34) 9- 9988 - 1611 PELO VALOR DE AVALIAÇÃO Com início a partir das 20:00 horas e término a partir das 20:30 horas. IMÓVEIS NÃO DE USO DA COOPERATIVA. Encerrado",
+  "situacao": "Encerrado",
   "link": "https://leiloesbrasilcassiano.com.br/leiloes/lote/apartamento-localizado-no-municipio-de-uberlandia-mg/",
   "edital": "https://leiloesbrasilcassiano.com.br/media/arquivos/lote/2317/1.pdf",
-  "foto": "https://leiloesbrasilcassiano.com.br/media/inconestatus/2/and_1.png",
+  "foto": "https://leiloesbrasilcassiano.com.br/media/inconestatus/1/bg_black.png",
   "descricao": "APARTAMENTO, No 204, LOCALIZADO NO SEGUNDO PAVIMENTO DO BLOCO B, COMPOSTO POR ÁREA PRIVATIVA: 53,87M2. ÁREA CONSTRUÍDA: 81,03M2. UMA GARAGEM, SALA, DOIS QUARTOS, BANHEIRO SOCIAL, COZINHA, LAVANDERIA, PERFAZENDO 53,87M2 DE ÁREA PRIVATIVA. MELHOR DESCRITO NA MATRÍCULA No 128.319. LOCALIZAÇÃO: SITUADO NA CIDADE DE UBERLANDIA - MG, RUA GOMERCINDO CARLOS AFONSO, No 621, BAIRRO JARDIM BRASILIA, CONDOMINIO RESIDENCIAL ITAMARARY.",
   "primeira_vez": "2026-12-15",
   "ultima_vez": "2026-12-16",
@@ -588,7 +588,7 @@
   "link": "https://www.frazaoleiloes.com.br/lote/44920-apartamento-no-jardim-europa-uberlandia-mg",
   "edital": "https://www.frazaoleiloes.com.br/lote/44920-apartamento-no-jardim-europa-uberlandia-mg",
   "foto": "https://cdn.frazaoleiloes.com.br/images/lot/21/80/350/218019.jpg",
-  "descricao": "Lote nº 021 1216 0 Apartamento no Jardim Europa, Uberlândia MG Rua Marco Aurelio Resende dos Santos 51,62 m² Leilão: 22/12/2026 às 10h00 R$ 143.000,00 PRÉ-VISUALIZAR LIBERADO PARA LANCE",
+  "descricao": "Lote nº 021 1470 0 Apartamento no Jardim Europa, Uberlândia MG Rua Marco Aurelio Resende dos Santos 51,62 m² Leilão: 22/12/2026 às 10h00 R$ 143.000,00 PRÉ-VISUALIZAR LIBERADO PARA LANCE",
   "primeira_vez": "2026-12-15",
   "ultima_vez": "2026-12-16",
   "ativo": true
@@ -669,7 +669,7 @@
   "link": "https://www.frazaoleiloes.com.br/lote/44513-apartamento-no-shopping-park-uberlandia-mg",
   "edital": "https://www.frazaoleiloes.com.br/lote/44513-apartamento-no-shopping-park-uberlandia-mg",
   "foto": "https://cdn.frazaoleiloes.com.br/images/lot/21/39/350/213917.jpg",
-  "descricao": "Lote nº 042 2734 0 Apartamento no Shopping Park, Uberlândia MG Rua Professora Maria Célia Cence 47,62 m² Leilão: 14/12/2026 às 11h00 R$ 108.960,00 PRÉ-VISUALIZAR LIBERADO PARA LANCE",
+  "descricao": "Lote nº 042 2798 0 Apartamento no Shopping Park, Uberlândia MG Rua Professora Maria Célia Cence 47,62 m² Leilão: 14/12/2026 às 11h00 R$ 108.960,00 PRÉ-VISUALIZAR LIBERADO PARA LANCE",
   "primeira_vez": "2026-12-15",
   "ultima_vez": "2026-12-16",
   "ativo": true
@@ -804,7 +804,7 @@
   "link": "https://www.frazaoleiloes.com.br/lote/44811-casa-padrao-1-vagas-de-garagem",
   "edital": "https://www.frazaoleiloes.com.br/lote/44811-casa-padrao-1-vagas-de-garagem",
   "foto": "https://cdn.frazaoleiloes.com.br/images/lot/21/67/350/216794.jpg",
-  "descricao": "Lote nº 129 2123 0 Casa na Vila Presidente Roosevelt, Uberlândia MG Rua Promotor Oswaldo Afonso Borges, 620, Vila Presidente Roosevelt Leilão: 15/12/2026 às 11h00 R$ 198.940,36 PRÉ-VISUALIZAR LIBERADO PARA LANCE",
+  "descricao": "Lote nº 129 2201 0 Casa na Vila Presidente Roosevelt, Uberlândia MG Rua Promotor Oswaldo Afonso Borges, 620, Vila Presidente Roosevelt Leilão: 15/12/2026 às 11h00 R$ 198.940,36 PRÉ-VISUALIZAR LIBERADO PARA LANCE",
   "primeira_vez": "2026-12-15",
   "ultima_vez": "2026-12-16",
   "ativo": true
@@ -1358,9 +1358,9 @@
   "cidade": "Uberlândia",
   "uf": "MG",
   "endereco": null,
-  "preco": 430496.48,
-  "avaliacao": null,
-  "desconto": null,
+  "preco": 370820.45,
+  "avaliacao": 430496.48,
+  "desconto": 13.9,
   "financiamento": "Não informado",
   "pagamento": null,
   "data_leilao": "2026-12-16T10:06",
@@ -1374,6 +1374,7 @@
   "descricao": null,
   "primeira_vez": "2026-12-15",
   "ultima_vez": "2026-12-16",
-  "ativo": true
+  "ativo": true,
+  "preco_anterior": 430496.48
  }
 }

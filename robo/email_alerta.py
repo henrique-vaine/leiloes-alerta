@@ -57,6 +57,11 @@ def montar(novos, ativos, status, cfg, agora):
         intro = f"<p>Encontrei <b>{len(novos)} imóve{'is' if len(novos) > 1 else 'l'} novo{'s' if len(novos) > 1 else ''}</b> em leilão hoje. No total, há {len(ativos)} imóveis ativos no painel.</p>"
     else:
         intro = f"<p>Nenhum imóvel novo hoje. Há {len(ativos)} imóveis ativos no painel.</p>"
+    novos = sorted(novos, key=lambda x: not x.get("fora_do_estado"))  # outros estados primeiro
+    fora = sum(1 for it in novos if it.get("fora_do_estado"))
+    if fora:
+        intro += (f'<p style="background:#fef7e0;padding:10px;border-radius:8px">⭐ <b>{fora} deles vêm de processos de outros estados</b> '
+                  "(achados no Diário da Justiça). São os leilões que quase ninguém daqui vê. Estão no topo da lista.</p>")
     lista = "".join(_cartao(it) for it in novos[:MAX_NO_EMAIL])
     resto = f"<p>… e mais {len(novos) - MAX_NO_EMAIL}. Veja todos no painel.</p>" if len(novos) > MAX_NO_EMAIL else ""
     corpo = f"""<html><body style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#222">

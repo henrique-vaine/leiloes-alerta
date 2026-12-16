@@ -27,6 +27,7 @@ fontes:
   brasil_cassiano: true
   frazao: true
   mega_leiloes: true
+  djen: true                   # Diário da Justiça: editais de todo o Brasil (inclusive de outros estados)
 
 # E-mail diário
 email:

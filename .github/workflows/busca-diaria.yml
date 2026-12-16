@@ -9,6 +9,10 @@ on:
         description: "Mandar e-mail de teste (mesmo sem imóvel novo)"
         type: boolean
         default: false
+      sem_email:
+        description: "Só buscar e atualizar o painel, sem mandar e-mail"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,7 +42,7 @@ jobs:
           EMAIL_SENHA_APP: ${{ secrets.EMAIL_SENHA_APP }}
           EMAIL_DESTINO: ${{ secrets.EMAIL_DESTINO }}
           EMAIL_TESTE: ${{ inputs.email_teste }}
-        run: python -m robo.principal
+        run: python -m robo.principal ${{ inputs.sem_email && '--sem-email' || '' }}
 
       - name: Salvar resultados (painel e histórico)
         run: |

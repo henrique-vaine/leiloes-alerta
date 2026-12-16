@@ -28,7 +28,9 @@ FONTES = {
     "brasil_cassiano": "brasil_cassiano",
     "frazao": "frazao",
     "mega_leiloes": "mega_leiloes",
+    "djen": "djen",
 }
+DIAS_SEM_DATA = 60  # editais sem data de leilão somem do painel depois de 60 dias
 SITUACOES_FORA = ("ENCERRADO", "SUSPENSO", "CANCELADO", "ARREMATADO", "VENDIDO", "RETIRADO")
 
 
@@ -87,6 +89,11 @@ def main():
             traceback.print_exc()
 
     fontes_ok = {s["fonte"] for s in status if s["ok"]}
+    # Fontes como o Diário da Justiça só mostram o que foi publicado nos últimos dias.
+    # Nelas, o imóvel continua no painel até a data do leilão passar.
+    fontes_por_data = {importlib.import_module(f"robo.fontes.{m}").NOME for m in FONTES.values()
+                       if getattr(importlib.import_module(f"robo.fontes.{m}"), "MANTER_ATE_O_LEILAO", False)}
+    limite_sem_data = (agora - timedelta(days=DIAS_SEM_DATA)).strftime("%Y-%m-%d")
     novos = []
     for id_, it in encontrados.items():
         antigo = historico.get(id_)
@@ -99,7 +106,13 @@ def main():
         if not antigo:
             novos.append(it)
     for id_, it in historico.items():
-        if id_ not in encontrados and it.get("fonte") in fontes_ok:
+        if id_ in encontrados:
+            continue
+        if it.get("fonte") in fontes_por_data:
+            sem_data = not (it.get("data_leilao") or it.get("data_leilao_2"))
+            if sem_data and (it.get("primeira_vez") or "") < limite_sem_data:
+                it["ativo"] = False
+        elif it.get("fonte") in fontes_ok:
             it["ativo"] = False  # sumiu do site do leiloeiro
 
     filtros = cfg.get("filtros") or {}

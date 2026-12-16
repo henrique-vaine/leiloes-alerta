@@ -166,7 +166,7 @@ fetch("dados.json?" + Date.now()).then(r => r.json()).then(d => {
   $("r-desc").textContent = Math.round(Math.max(0, ...im.map(i => i.desconto || 0))) + "%";
   opcoes($("f-cidade"), im.map(i => `${i.cidade}-${i.uf}`)); opcoes($("f-tipo"), im.map(i => i.tipo)); opcoes($("f-fonte"), im.map(i => i.fonte));
   const salvo = JSON.parse(localStorage.getItem("filtros") || "{}"); Object.entries(salvo).forEach(([k,v]) => { if ($(k)) $(k).value = v; });
-  $("fontes").innerHTML = "<b>Sites verificados na última busca:</b><br>" + d.fontes.map(f => `<span class="${f.ok ? "ok" : "erro"}">${f.ok ? "✔" : "✖"} ${esc(f.fonte)}${f.ok ? ` (${f.qtd})` : " – não foi possível ler hoje"}</span>`).join("");
+  $("fontes").innerHTML = "<b>Sites verificados na última busca:</b><br>" + d.fontes.map(f => `<span class="${f.ok ? "ok" : "erro"}">${f.ok ? "✔" : "✖"} <a class="${f.ok ? "ok" : "erro"}" href="${esc(f.site || "#")}" target="_blank" rel="noopener">${esc(f.fonte)}</a>${f.ok ? ` (${f.qtd})` : " – confira manualmente"}</span>`).join("");
   const falhas = d.fontes.filter(f => !f.ok);
   if (falhas.length) { $("manual").style.display = "block"; $("manual").innerHTML = "⚠️ <b>Confira manualmente:</b> estes sites não deixam o robô entrar. Clique para abrir: " + falhas.map(f => `<a href="${esc(f.site || "#")}" target="_blank" rel="noopener">${esc(f.fonte)}</a>`).join(" · "); }
   render();

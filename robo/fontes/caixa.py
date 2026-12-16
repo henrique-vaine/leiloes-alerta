@@ -5,6 +5,7 @@ import io
 from ..util import baixar, imovel, sem_acento, valor
 
 NOME = "Caixa"
+SITE = "https://venda-imoveis.caixa.gov.br/sistema/busca-imovel.asp"
 URL = "https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_{uf}.csv"
 
 

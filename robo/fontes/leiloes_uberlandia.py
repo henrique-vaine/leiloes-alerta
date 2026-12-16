@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from ..util import baixar, imovel, valor, data_br, parece_imovel, cidade_no_texto
 
 NOME = "Uberlândia Leilões"
+SITE = "https://www.leiloesuberlandia.com.br/externo/"
 BASE = "https://www.leiloesuberlandia.com.br"
 LEILOEIRO = "Rodrigo de Oliveira Lopes (JUCEMG 613)"
 

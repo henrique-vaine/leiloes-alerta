@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 from ..util import baixar, imovel, valor, data_br, slug, cidade_no_texto
 
 NOME = "Mega Leilões"
+SITE = "https://www.megaleiloes.com.br/imoveis/mg/uberlandia"
 BASE = "https://www.megaleiloes.com.br"
 
 

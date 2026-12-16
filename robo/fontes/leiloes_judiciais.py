@@ -5,6 +5,7 @@ import re
 from ..util import baixar, imovel, sem_acento, valor, data_br
 
 NOME = "Leilões Judiciais"
+SITE = "https://www.leiloesjudiciais.com.br/imoveis"
 API = "https://www.leiloesjudiciais.com.br/api/mcp/messages"
 
 

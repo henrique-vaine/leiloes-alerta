@@ -79,10 +79,10 @@ def main():
             itens = mod.buscar(cfg["_cidades"])
             for it in itens:
                 encontrados[it["id"]] = it
-            status.append({"fonte": mod.NOME, "ok": True, "qtd": len(itens)})
+            status.append({"fonte": mod.NOME, "site": mod.SITE, "ok": True, "qtd": len(itens)})
             print(f"[OK]   {mod.NOME}: {len(itens)} imóveis")
         except Exception as e:  # uma fonte com problema não derruba as outras
-            status.append({"fonte": mod.NOME, "ok": False, "erro": str(e)[:200]})
+            status.append({"fonte": mod.NOME, "site": mod.SITE, "ok": False, "erro": str(e)[:200]})
             print(f"[ERRO] {mod.NOME}: {e}")
             traceback.print_exc()
 

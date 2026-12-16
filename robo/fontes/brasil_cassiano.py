@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from ..util import baixar, imovel, valor, data_br, parece_imovel, cidade_no_texto
 
 NOME = "Brasil Cassiano Leilões"
+SITE = "https://leiloesbrasilcassiano.com.br/"
 BASE = "https://leiloesbrasilcassiano.com.br"
 LEILOEIRO = "Glener Brasil Cassiano (JUCEMG 470)"
 

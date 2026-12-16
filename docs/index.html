@@ -85,6 +85,7 @@
     <label class="check"><input type="checkbox" id="f-favs"> Só meus favoritos ⭐</label>
   </div>
 
+  <div id="manual" style="display:none;background:#fff4e5;border:1px solid #f6d7a7;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px"></div>
   <div class="barra"><span id="contagem"></span><button class="limpar" id="limpar">Limpar filtros</button></div>
   <div class="grade" id="grade"></div>
   <div class="fontes" id="fontes"></div>
@@ -166,6 +167,8 @@ fetch("dados.json?" + Date.now()).then(r => r.json()).then(d => {
   opcoes($("f-cidade"), im.map(i => `${i.cidade}-${i.uf}`)); opcoes($("f-tipo"), im.map(i => i.tipo)); opcoes($("f-fonte"), im.map(i => i.fonte));
   const salvo = JSON.parse(localStorage.getItem("filtros") || "{}"); Object.entries(salvo).forEach(([k,v]) => { if ($(k)) $(k).value = v; });
   $("fontes").innerHTML = "<b>Sites verificados na última busca:</b><br>" + d.fontes.map(f => `<span class="${f.ok ? "ok" : "erro"}">${f.ok ? "✔" : "✖"} ${esc(f.fonte)}${f.ok ? ` (${f.qtd})` : " – não foi possível ler hoje"}</span>`).join("");
+  const falhas = d.fontes.filter(f => !f.ok);
+  if (falhas.length) { $("manual").style.display = "block"; $("manual").innerHTML = "⚠️ <b>Confira manualmente:</b> estes sites não deixam o robô entrar. Clique para abrir: " + falhas.map(f => `<a href="${esc(f.site || "#")}" target="_blank" rel="noopener">${esc(f.fonte)}</a>`).join(" · "); }
   render();
 }).catch(() => { $("sub").textContent = "Ainda não há dados. O robô roda uma vez por dia (ou rode manualmente no GitHub)."; });
 </script>

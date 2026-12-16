@@ -50,8 +50,8 @@ def montar(novos, ativos, status, cfg, agora):
     falhas = [s for s in status if not s["ok"]]
     aviso = ""
     if falhas:
-        nomes = ", ".join(html.escape(s["fonte"]) for s in falhas)
-        aviso = f'<p style="background:#fff4e5;padding:10px;border-radius:8px">⚠️ Hoje não consegui ler: <b>{nomes}</b>. Os outros sites foram verificados normalmente.</p>'
+        nomes = ", ".join(f'<a href="{html.escape(s.get("site") or "#")}">{html.escape(s["fonte"])}</a>' for s in falhas)
+        aviso = f'<p style="background:#fff4e5;padding:10px;border-radius:8px">⚠️ Estes sites não deixam o robô entrar, então confira manualmente: <b>{nomes}</b>. Os outros sites foram verificados normalmente.</p>'
     botao = f'<p><a href="{html.escape(link_painel)}" style="background:#0b57d0;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir o painel completo</a></p>' if link_painel else ""
     if novos:
         intro = f"<p>Encontrei <b>{len(novos)} imóve{'is' if len(novos) > 1 else 'l'} novo{'s' if len(novos) > 1 else ''}</b> em leilão hoje. No total, há {len(ativos)} imóveis ativos no painel.</p>"

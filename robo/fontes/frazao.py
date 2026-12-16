@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from ..util import baixar, imovel, valor, data_br, cidade_no_texto
 
 NOME = "Frazão Leilões"
+SITE = "https://www.frazaoleiloes.com.br/"
 BASE = "https://www.frazaoleiloes.com.br"
 
 
